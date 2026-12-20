@@ -13,6 +13,9 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 basedir = os.path.abspath(os.path.dirname(__file__))
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///'+os.path.join(basedir, 'data.sqlite')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+# Do not put bound SQL parameters (e.g. PESEL, address) into exception messages,
+# which are printed to the logs and returned in error responses.
+app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {'hide_parameters': True}
 
 db = SQLAlchemy(app)
 Migrate(app, db)
